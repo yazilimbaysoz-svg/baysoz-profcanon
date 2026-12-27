@@ -1,0 +1,62 @@
+# Baysöz Labs <baysozlabs@proton.me>
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-profcanon"
+version = "1.0.0"
+description = "Offline pprof conformance, canonical normalization and adversarial-witness oracle with deterministic SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "pprof",
+  "continuous-profiling",
+  "observability",
+  "opentelemetry",
+  "pyroscope",
+  "parca",
+  "sarif",
+  "ci-gate",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-profcanon"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-profcanon"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-profcanon/issues"
+
+[project.scripts]
+baysoz-profcanon = "baysoz_profcanon.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_profcanon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

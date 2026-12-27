@@ -1,0 +1,8 @@
+# Baysöz Labs <baysozlabs@proton.me>
+.venv
+__pycache__
+*.egg-info
+build
+dist
+.pytest_cache
+.ruff_cache
